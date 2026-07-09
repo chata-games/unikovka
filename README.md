@@ -1,6 +1,6 @@
 # 🎮 Únikovka z chaty pro nákup
 
-Česká mobilní webová hra: je půlnoc, zapomněla jsi nakoupit — proplíž se z chaty,
+Česká mobilní webová hra: je půlnoc, zapomněl jsi nakoupit — proplíž se z chaty,
 dojeď do Rožnova, nakup ve dvě ráno a vrať se do postele před budíkem v 06:00.
 Nikdo se nesmí probudit!
 

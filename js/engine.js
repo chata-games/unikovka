@@ -70,7 +70,7 @@
     updateHud();
   }
   function title() {
-    setHtml('<section class="screen title"><div class="backdrop" style="' + bg("bg_title.jpg") + '"></div><div class="sprite" style="position:absolute;right:6%;top:15%;width:132px;height:198px"></div><div class="hero-card stack"><h1>Únikovka z chaty pro nákup</h1><p>Zapomněla jsi nakoupit. Je půlnoc, všichni spí a Rožnov čeká.</p><button id="play">HRÁT</button><button class="secondary" id="dif">OBTÍŽNOST: ' + DIFFICULTIES[state.difficulty].label + '</button><p class="tiny">Nejlepší výsledek: ' + (save.best[state.difficulty] || 0) + '/5 ⭐</p></div></section>');
+    setHtml('<section class="screen title"><div class="backdrop" style="' + bg("bg_title.jpg") + '"></div><div class="sprite" style="position:absolute;right:6%;top:15%;width:132px;height:198px"></div><div class="hero-card stack"><h1>Únikovka z chaty pro nákup</h1><p>Zapomněl jsi nakoupit. Je půlnoc, všichni spí a Rožnov čeká.</p><button id="play">HRÁT</button><button class="secondary" id="dif">OBTÍŽNOST: ' + DIFFICULTIES[state.difficulty].label + '</button><p class="tiny">Nejlepší výsledek: ' + (save.best[state.difficulty] || 0) + '/5 ⭐</p></div></section>');
     q("#play").onclick = difficulty;
     q("#dif").onclick = difficulty;
   }
@@ -80,7 +80,7 @@
   }
   function intro() {
     resetRun();
-    setHtml('<section class="screen title"><div class="backdrop" style="' + bg("bg_title.jpg") + '"></div><div class="card stack"><h2>Zapomněla jsi nakoupit!</h2><p>Je 00:00. Musíš se proplížit z chaty, nakoupit a vrátit se do postele před budíkem v 06:00.</p><button id="start">ZAČÍT</button></div></section>');
+    setHtml('<section class="screen title"><div class="backdrop" style="' + bg("bg_title.jpg") + '"></div><div class="card stack"><h2>Zapomněl jsi nakoupit!</h2><p>Je 00:00. Musíš se proplížit z chaty, nakoupit a vrátit se do postele před budíkem v 06:00.</p><button id="start">ZAČÍT</button></div></section>');
     q("#start").onclick = function(){ showLevelIntro(0); };
   }
   function resetRun() { state.level = 0; state.clock = 0; state.noise = 0; state.inventory = []; state.fails = 0; state.totalNoise = 0; state.wrongItems = 0; state.allReturned = true; state.fuel = 65; state.data = {}; }
@@ -126,7 +126,7 @@
     levelShell(hs + '<div class="sprite" style="left:5%;bottom:5%"></div>', '<div class="controls-grid"><button id="flash">POUŽÍT BATERKU</button><button id="big">ROZSVÍTIT VELKÉ SVĚTLO</button><button id="dress" disabled>OBLÉCT SE 2 s</button><button id="door">OTEVŘÍT DVEŘE</button></div>', "dark");
     if (!diff().light) q("#flash").disabled = true;
     q("#scene").onpointermove = function(e){ var r=this.getBoundingClientRect(); var li=q("#light"); li.style.setProperty("--x",(e.clientX-r.left)+"px"); li.style.setProperty("--y",(e.clientY-r.top)+"px"); li.style.setProperty("--r", diff().lightSize+"px"); };
-    [].forEach.call(document.querySelectorAll(".hotspot"), function(b){ b.onclick=function(){ var it=items[+b.dataset.i]; if (state.data.bed.found[it[0]]) return; state.data.bed.found[it[0]]=true; b.classList.add("found"); if (it[1]==="vrz") addNoise(16,"VRRRZ!"); else if (it[1] !== "nic") { state.inventory.push(it[1]); AudioFX.blip(); toast("Našla jsi " + it[1]); if (it[1].indexOf("👕")>=0) q("#dress").disabled=false; updateHud(); } else toast("Tady nic."); }; });
+    [].forEach.call(document.querySelectorAll(".hotspot"), function(b){ b.onclick=function(){ var it=items[+b.dataset.i]; if (state.data.bed.found[it[0]]) return; state.data.bed.found[it[0]]=true; b.classList.add("found"); if (it[1]==="vrz") addNoise(16,"VRRRZ!"); else if (it[1] !== "nic") { state.inventory.push(it[1]); AudioFX.blip(); toast("Našel jsi " + it[1]); if (it[1].indexOf("👕")>=0) q("#dress").disabled=false; updateHud(); } else toast("Tady nic."); }; });
     hold(q("#dress"), 2000, function(){ state.data.bed.dressed=true; toast("Oblečeno skoro bez šustnutí."); q("#dress").disabled=true; });
     q("#big").onclick=function(){ addNoise(22,"CVAK! Světlo do očí."); document.querySelector(".scene").classList.remove("dark"); };
     q("#flash").onclick=function(){ var li=q("#light"); var on = li.style.display === "none"; li.style.display = on ? "block" : "none"; this.textContent = on ? "ZHASNOUT BATERKU" : "POUŽÍT BATERKU"; AudioFX.tap(); };
@@ -141,7 +141,7 @@
     function step(n, fast){ for(var k=0;k<n && pos<10;k++,pos++){ if(creaky[pos]) addNoise(fast?18:8, "VRRRZ!"); else AudioFX.tap(); if(Math.random()<.12) obstaclePrompt(); } if(pos>=10) complete(); else render(); }
     q("#slow").onclick=function(){ step(1,false); }; q("#run").onclick=function(){ step(2,true); };
   }
-  function obstaclePrompt(){ toast(Math.random()<.5 ? "Spící kočka: překročila jsi ji." : "Zábradlí radši nepouštěj."); }
+  function obstaclePrompt(){ toast(Math.random()<.5 ? "Spící kočka: překročil jsi ji." : "Zábradlí radši nepouštěj."); }
   function shoes() {
     var shoes=["👟 levá modrá","👟 pravá modrá","🥾 levá hnědá","👠 pravá červená","🩴 levá zelená","🥾 pravá hnědá","👞 levá černá","👟 levá šedá","👟 pravá šedá","👠 levá červená","👞 pravá černá","🩴 pravá zelená"], sel=null, found={l:false,r:false}, moves=[], revealed={};
     shoes.sort(function(){ return Math.random()-.5; });
@@ -157,7 +157,7 @@
   function keys() {
     var spots=["stůl","bunda","taška","šuplík"], key=spots[Math.floor(Math.random()*4)]; state.data.keySpot=key;
     levelShell(spots.map(function(s,i){return '<button class="hotspot" data-s="'+s+'" style="left:'+(13+i%2*48)+'%;top:'+(20+Math.floor(i/2)*32)+'%;width:34%;height:22%">'+s+'</button>';}).join(""), '<div class="stack"><p id="keyInfo">Podrž místo 1,5 s.</p><div class="gauge"><div class="red"></div><div class="fill" id="doorFill"></div></div><button id="openDoor">OTEVÍRAT</button></div>', "");
-    [].forEach.call(document.querySelectorAll(".hotspot"), function(b){ hold(b,1500,function(){ var s=b.dataset.s; if(s==="šuplík") addNoise(9,"VRZ šuplík"); if(s===key){ state.inventory.push("🔑🚗"); AudioFX.blip(); q("#keyInfo").textContent="Našla jsi klíče v: "+s; updateHud(); } else { addNoise(4,"Našla jsi jen drobnost."); q("#keyInfo").textContent="Tady byla jen žvýkačka nebo účtenka."; } }, function(){ addNoise(8,"ŤUK!"); }); });
+    [].forEach.call(document.querySelectorAll(".hotspot"), function(b){ hold(b,1500,function(){ var s=b.dataset.s; if(s==="šuplík") addNoise(9,"VRZ šuplík"); if(s===key){ state.inventory.push("🔑🚗"); AudioFX.blip(); q("#keyInfo").textContent="Našel jsi klíče v: "+s; updateHud(); } else { addNoise(4,"Našel jsi jen drobnost."); q("#keyInfo").textContent="Tady byla jen žvýkačka nebo účtenka."; } }, function(){ addNoise(8,"ŤUK!"); }); });
     var fill=0, int=null; q("#openDoor").onpointerdown=function(){ int=setInterval(function(){ fill+=4; q("#doorFill").style.height=fill+"%"; if(fill>48&&fill<66) addNoise(3,"vrz"); if(fill>=100){ clearInterval(int); complete(); } },120);}; q("#openDoor").onpointerup=function(){ clearInterval(int); };
   }
   function yard() {
@@ -179,7 +179,7 @@
     q("#left").onclick=function(){lane=Math.max(0,lane-1);}; q("#right").onclick=function(){lane=Math.min(2,lane+1);}; q("#lights").onclick=function(){lights=!lights;}; q("#horn").onclick=function(){honk=true; AudioFX.horn(); setTimeout(function(){honk=false;},400);};
     function loop(t){ if(!last) last=t; var dt=Math.min(.04,(t-last)/1000); last=t; speed += gas?28*dt:0; speed -= brake?48*dt:10*dt; speed=Math.max(18,Math.min(115,speed)); dist += speed*dt*(dawn?1.25:1); state.fuel -= speed*dt*.006; if(Math.random()<dt*(dawn?.55:.42)) spawn(); updateHaz(dt); draw(); q("#driveInfo").textContent="Rychlost "+Math.round(speed)+" · benzín "+Math.max(0,Math.round(state.fuel))+" · cíl "+Math.min(100,Math.round(dist/9))+"%"; if(state.fuel<=0) return fail("⛽ Došel benzín!"); if(dist>900) return complete({fast:dawn?80:105}); state.raf=requestAnimationFrame(loop); }
     function spawn(){ var types=dawn?["srnka","díra","traktor","policie"]:["srnka","díra","mlha","uzavírka","policie","pumpa"]; var t=types[Math.floor(Math.random()*types.length)]; if(t==="policie") toast("👮 Radar! Max "+limit+"."); if(t==="srnka") toast("🦌 Srnka! Zatrub, nebo brzdi."); hazards.push({type:t, lane:Math.floor(Math.random()*3), y:-30}); }
-    function updateHaz(dt){ hazards.forEach(function(h){ h.y += speed*dt*2.2; if(h.y>cv.clientHeight-90 && h.y<cv.clientHeight-20 && h.lane===lane){ if(h.type==="srnka"&&!honk&&speed>35) fail("🦌 Narazila jsi do srnky!"); if(h.type==="díra") addNoise(25,"RÁNA DO DÍRY!"); if(h.type==="policie"&&speed>limit) fail("👮 Co děláš venku ve dvě ráno?!"); if(h.type==="pumpa"&&!over){ state.fuel=90; over=true; toast("Natankováno."); } if(h.type==="traktor"&&speed>70) fail("🚜 Traktor tě zaskočil."); } }); hazards=hazards.filter(function(h){return h.y<cv.clientHeight+40;}); }
+    function updateHaz(dt){ hazards.forEach(function(h){ h.y += speed*dt*2.2; if(h.y>cv.clientHeight-90 && h.y<cv.clientHeight-20 && h.lane===lane){ if(h.type==="srnka"&&!honk&&speed>35) fail("🦌 Narazil jsi do srnky!"); if(h.type==="díra") addNoise(25,"RÁNA DO DÍRY!"); if(h.type==="policie"&&speed>limit) fail("👮 Co děláš venku ve dvě ráno?!"); if(h.type==="pumpa"&&!over){ state.fuel=90; over=true; toast("Natankováno."); } if(h.type==="traktor"&&speed>70) fail("🚜 Traktor tě zaskočil."); } }); hazards=hazards.filter(function(h){return h.y<cv.clientHeight+40;}); }
     function draw(){ var w=cv.width/devicePixelRatio,h=cv.height/devicePixelRatio; ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); ctx.clearRect(0,0,w,h); ctx.fillStyle=dawn?"#29314d":"#080912"; ctx.fillRect(0,0,w,h); ctx.fillStyle="#1d1d24"; ctx.fillRect(w*.2,0,w*.6,h); ctx.strokeStyle="#f6e6a1"; ctx.setLineDash([22,20]); for(var i=1;i<3;i++){ ctx.beginPath(); ctx.moveTo(w*(.2+i*.2),0); ctx.lineTo(w*(.2+i*.2),h); ctx.stroke(); } ctx.setLineDash([]); hazards.forEach(function(x){ ctx.font="30px sans-serif"; ctx.fillText(({srnka:"🦌",díra:"🕳️",mlha:"🌫️",uzavírka:"🚧",policie:"👮",pumpa:"⛽",traktor:"🚜"})[x.type], w*(.3+x.lane*.2)-15, x.y); }); ctx.font="36px sans-serif"; ctx.fillText("🚗", w*(.3+lane*.2)-18, h-44); if(!lights){ ctx.fillStyle="rgba(0,0,0,.45)"; ctx.fillRect(0,0,w,h*.7); } }
     state.raf=requestAnimationFrame(loop);
   }
@@ -212,7 +212,7 @@
   }
   function victory() {
     var res=levelStars({fast:9999}); if (!save.best) save.best={}; save.best[state.difficulty]=Math.max(save.best[state.difficulty]||0,res.count); persist(); AudioFX.jingle();
-    setHtml('<section class="screen title"><div class="backdrop" style="' + bg("bg_title.jpg") + '"></div><div class="card stack"><h2>🏆 Dokončila jsi Únikovku z chaty pro nákup!</h2><div class="stars">'+res.visual+'</div><p>⭐ tichá myška · ⭐ rychlá nákupčí · ⭐ nikdo se nevzbudil · ⭐ správný nákup · ⭐ vše na místě</p><p>Celkový hluk: '+Math.round(state.totalNoise)+' · čas: '+fmtClock()+' · obtížnost: '+DIFFICULTIES[state.difficulty].label+'</p><p>Nejlepší výsledek tady: '+save.best[state.difficulty]+'/5 ⭐</p><button id="again">HRÁT ZNOVU</button><button id="change" class="secondary">ZMĚNIT OBTÍŽNOST</button></div></section>');
+    setHtml('<section class="screen title"><div class="backdrop" style="' + bg("bg_title.jpg") + '"></div><div class="card stack"><h2>🏆 Dokončil jsi Únikovku z chaty pro nákup!</h2><div class="stars">'+res.visual+'</div><p>⭐ tichý jako myška · ⭐ rychlý nákupčí · ⭐ nikdo se nevzbudil · ⭐ správný nákup · ⭐ vše na místě</p><p>Celkový hluk: '+Math.round(state.totalNoise)+' · čas: '+fmtClock()+' · obtížnost: '+DIFFICULTIES[state.difficulty].label+'</p><p>Nejlepší výsledek tady: '+save.best[state.difficulty]+'/5 ⭐</p><button id="again">HRÁT ZNOVU</button><button id="change" class="secondary">ZMĚNIT OBTÍŽNOST</button></div></section>');
     q("#again").onclick=intro; q("#change").onclick=difficulty;
   }
   var jump = (location.hash.match(/^#level=(\d+)$/) || [])[1];

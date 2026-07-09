@@ -1,7 +1,7 @@
 # Únikovka z chaty pro nákup — Game Specification
 
-A Czech-language, mobile-first stealth/escape web game. The player (a girl) wakes at
-midnight in a family cabin (chata), realizes she forgot to buy groceries, and must
+A Czech-language, mobile-first stealth/escape web game. The player (a boy) wakes at
+midnight in a family cabin (chata), realizes he forgot to buy groceries, and must
 sneak out, drive to Rožnov, shop at 2 AM, and sneak back to bed before the 6:00 alarm —
 without waking anyone.
 
@@ -17,8 +17,8 @@ without waking anyone.
   selection on buttons, `viewport-fit=cover`, safe-area insets. Must also be fully
   playable with mouse on desktop. Landscape must not break (center the game column,
   max-width ~560px).
-- All UI text in **Czech** (informal, playful, feminine grammatical forms for the
-  player — e.g. "Zapomněla jsi nakoupit!"). Emoji used generously as in the design doc.
+- All UI text in **Czech** (informal, playful, masculine grammatical forms for the
+  player — e.g. "Zapomněl jsi nakoupit!"). Emoji used generously as in the design doc.
 - All sound effects generated with **WebAudio** (no audio files): creak (vrz), crash
   (prásk), footstep tap, car engine hum, horn, item pickup blip, cash register,
   heartbeat when noise is high, alarm clock at the end, victory jingle. Audio context
@@ -38,7 +38,7 @@ without waking anyone.
 | `bg_road.png` | Level 6 (night drive) |
 | `bg_shop.png` | Level 7 |
 | `bg_dawn.png` | Level 8 (dawn drive) |
-| `sprite_girl.png` | player character, transparent background (~1024×1536, mostly empty margins) |
+| `sprite_boy.png` | player character, transparent background (~1024×1536, mostly empty margins) |
 
 Backgrounds are used as scene backdrops via CSS `background-size: cover`. Apply a dark
 overlay/vignette so UI stays readable. If an asset file is missing, the game must still
@@ -68,7 +68,7 @@ level. Failing a level shows a fail card ("😱 Někdo se probudil!") with "ZKUS
 - **NINJA 🥷** — no flashlight at all (very dark scenes), 60% creak, every noise ×1.5, tightest timers.
 
 ### Stars (victory screen, 5 categories, each ⭐ or ☆)
-⭐ tichá myška (total noise < threshold) · ⭐ rychlá nákupčí (shopping time) ·
+⭐ tichý jako myška (total noise < threshold) · ⭐ rychlý nákupčí (shopping time) ·
 ⭐ nikdo se nevzbudil (no fails whole run) · ⭐ správný nákup (no wrong items bought) ·
 ⭐ vše na místě (Level 9/10 items returned correctly). Show best per difficulty from save.
 
@@ -97,7 +97,7 @@ Level 3.
 
 ### Level 3 — 👟 Boty potichu
 A shoe pile: grid of ~12 shoe cards face-down-ish in the dark (emoji shoes 👟🥾👞🩴👠🥿
-etc.). Player must find her matching pair (levá + pravá 👟 same color). Buttons per
+etc.). Player must find his matching pair (levá + pravá 👟 same color). Buttons per
 selected shoe: POSUNOUT (small noise, reveals shoes underneath/neighbors), VZÍT.
 Moving too many shoes quickly (3 moves within 2s) → "PRÁSK!" big noise. After both
 found: OBOUT LEVOU / OBOUT PRAVOU buttons (must do both). Then → Level 4.
@@ -162,14 +162,14 @@ cinematic: screen dims… `06:00 – BUDÍK! ⏰` alarm blares (loud WebAudio), 
 victory sequence.
 
 ### Victory screen 🏆
-"Dokončila jsi Únikovku z chaty pro nákup!" over bg_title, sunrise tint. Star breakdown
+"Dokončil jsi Únikovku z chaty pro nákup!" over bg_title, sunrise tint. Star breakdown
 (5 stars with labels, animated one by one with jingle), total noise stat, total time,
 difficulty played, HRÁT ZNOVU + ZMĚNIT OBTÍŽNOST buttons. Save best result.
 
 ## Feel & polish requirements
 - Smooth CSS transitions between screens (fade/slide). Scene backgrounds cross-fade.
 - Noise events shake the screen slightly and show onomatopoeia toasts (VRRRZ!, PRÁSK!, KRAK!).
-- The girl sprite appears in scene corners/positions where it makes sense (walking on
+- The boy sprite appears in scene corners/positions where it makes sense (walking on
   stairs, standing at the car) — simple bob/step CSS animation, flip with `scaleX(-1)`.
 - Dark UI theme: deep indigo background, amber accent (#ffb347-ish), rounded 16px cards,
   soft glows. Buttons: chunky, gradient, active-state scale-down.

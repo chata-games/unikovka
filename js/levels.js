@@ -8,7 +8,7 @@
 
   window.LEVELS = [
     { id: 1, title: "🌙 Probuzení v pokoji", bg: "bg_bedroom.jpg", minutes: 18,
-      intro: "Zapomněla jsi nakoupit! V pokoji je skoro tma, rodina spí a ty musíš najít pět věcí bez rámusu.",
+      intro: "Zapomněl jsi nakoupit! V pokoji je skoro tma, rodina spí a ty musíš najít pět věcí bez rámusu.",
       kind: "bedroom" },
     { id: 2, title: "🥷 Ninja na schodech", bg: "bg_stairs.jpg", minutes: 16,
       intro: "Deset schodů mezi tebou a svobodou. Některé vržou, některé mlčí jako plyšák.",

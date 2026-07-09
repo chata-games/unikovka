@@ -17,9 +17,9 @@ PROMPTS[bg_yard]="Night scene outside a cabin: a dirt path leading from a wooden
 PROMPTS[bg_road]="First-person view through a car windshield driving on a dark narrow forest road at night, headlight beams illuminating the asphalt and road markings ahead, tall dark spruce trees on both sides, hills silhouetted, patches of fog, starry sky. $STYLE"
 PROMPTS[bg_shop]="Interior of a small supermarket at two in the morning, empty aisles with stocked shelves of groceries, cold fluorescent lighting, a shopping basket on the floor, checkout counter in the distance, slightly eerie but friendly mood. $STYLE"
 PROMPTS[bg_dawn]="First-person view through a car windshield driving on a forest road at early dawn, sky turning orange and pink over dark hills, mist in the valleys, silhouetted spruce trees, headlights becoming unnecessary, hopeful mood. $STYLE"
-PROMPTS[sprite_girl]="A single full-body cartoon character: a teenage girl in striped pajamas and slippers wearing a small backpack, sneaking pose on tiptoes with knees bent, holding a small flashlight, mischievous determined expression, flat 2D game character style with soft shading matching a storybook night adventure game. Entire background must be one solid uniform pure magenta color hex FF00FF with no gradients, no shadows on the background. No text, no watermark."
+PROMPTS[sprite_boy]="A single full-body cartoon character: a teenage boy with short tousled brown hair in striped pajamas and slippers wearing a small backpack, sneaking pose on tiptoes with knees bent, holding a small flashlight, mischievous determined expression, flat 2D game character style with soft shading matching a storybook night adventure game. Entire background must be one solid uniform pure magenta color hex FF00FF with no gradients, no shadows on the background. No text, no watermark."
 
-order=(bg_title bg_bedroom bg_stairs bg_hall bg_living bg_yard bg_road bg_shop bg_dawn sprite_girl)
+order=(bg_title bg_bedroom bg_stairs bg_hall bg_living bg_yard bg_road bg_shop bg_dawn sprite_boy)
 for name in "${order[@]}"; do
   if [ -s "$OUT/$name.png" ]; then echo "SKIP $name"; continue; fi
   echo "=== GENERATING $name ==="

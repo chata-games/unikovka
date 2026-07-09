@@ -46,7 +46,7 @@ p { color: var(--muted); line-height: 1.42; }
 .hud button { min-height: 40px; padding: 7px 9px; border-radius: 12px; }
 .scene { flex: 1; min-height: 410px; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); position: relative; background-image: linear-gradient(180deg, rgba(9,8,22,.2), rgba(9,8,22,.82)), radial-gradient(circle, #463a67, #151129); background-size: cover; background-position: center; box-shadow: inset 0 0 90px rgba(0,0,0,.68); }
 .scene.dark:after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.55); pointer-events: none; }
-.sprite { position: absolute; width: 88px; height: 132px; background-image: url("../assets/sprite_girl.png"); background-size: contain; background-repeat: no-repeat; background-position: center; filter: drop-shadow(0 12px 18px rgba(0,0,0,.55)); animation: bob 1.4s ease-in-out infinite; z-index: 2; pointer-events: none; }
+.sprite { position: absolute; width: 88px; height: 132px; background-image: url("../assets/sprite_boy.png"); background-size: contain; background-repeat: no-repeat; background-position: center; filter: drop-shadow(0 12px 18px rgba(0,0,0,.55)); animation: bob 1.4s ease-in-out infinite; z-index: 2; pointer-events: none; }
 .hotspot, .tile, .step, .obstacle, .prompt-card, .product { position: absolute; border-radius: 14px; border: 1px solid rgba(255,255,255,.22); background: rgba(20,18,38,.68); color: white; display: grid; place-items: center; text-align: center; padding: 8px; box-shadow: 0 10px 24px rgba(0,0,0,.35); }
 .hotspot.found, .tile.selected, .step.current, .product.in { outline: 3px solid var(--accent); }
 .controls { padding: 10px; display: grid; gap: 8px; }
