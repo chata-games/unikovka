@@ -89,9 +89,9 @@
     setHtml('<section class="screen"><div class="backdrop" style="' + bg(l.bg) + '"></div><div class="card stack"><h2>' + l.title + '</h2><p>' + l.intro + '</p><button id="go">ZAČÍT</button></div></section>');
     q("#go").onclick = function(){ startLevel(); };
   }
-  function levelShell(inner, controls, cls) {
+  function levelShell(inner, controls, cls, screenCls) {
     var l = LEVELS[state.level];
-    setHtml('<section class="screen"><div class="backdrop" style="' + bg(l.bg) + '"></div>' + hud() + '<div id="scene" class="scene ' + (cls || "") + '" style="' + bg(l.bg) + '">' + inner + '</div><div id="controls" class="controls">' + controls + '</div></section>');
+    setHtml('<section class="screen ' + (screenCls || "") + '"><div class="backdrop" style="' + bg(l.bg) + '"></div>' + hud() + '<div id="scene" class="scene ' + (cls || "") + '" style="' + bg(l.bg) + '">' + inner + '</div><div id="controls" class="controls">' + controls + '</div></section>');
     bindHud(); state.timer = setInterval(tick, 1000);
   }
   function startLevel() {
@@ -172,7 +172,7 @@
   function drive() {
     var l=LEVELS[state.level], dawn=l.mode==="dawn", lane=1, speed=42, dist=0, lights=!dawn, hazards=[], last=0, over=false, limit=80;
     if (state.fuel < 35) state.fuel = dawn ? 45 : 65;
-    levelShell('<canvas id="road" class="road"></canvas>', '<div class="controls-grid three"><button id="left">⬅️</button><button id="gas">⬆️ PLYN</button><button id="right">➡️</button><button id="brake">⬇️ BRZDA</button><button id="lights">💡 SVĚTLA</button><button id="horn">📯 KLAKSON</button></div><p class="tiny" id="driveInfo"></p>', "");
+    levelShell('<canvas id="road" class="road"></canvas>', '<div class="controls-grid three"><button id="left">⬅️</button><button id="gas">⬆️ PLYN</button><button id="right">➡️</button><button id="brake">⬇️ BRZDA</button><button id="lights">💡 SVĚTLA</button><button id="horn">📯 KLAKSON</button></div><p class="tiny" id="driveInfo"></p>', "", "drive-screen");
     var cv=q("#road"), ctx=cv.getContext("2d"), gas=false, brake=false, honk=false;
     function size(){ cv.width=cv.clientWidth*devicePixelRatio; cv.height=cv.clientHeight*devicePixelRatio; } size(); addEventListener("resize", size, {once:true});
     q("#gas").onpointerdown=function(){gas=true;}; q("#gas").onpointerup=function(){gas=false;}; q("#brake").onpointerdown=function(){brake=true;}; q("#brake").onpointerup=function(){brake=false;};

@@ -63,6 +63,8 @@ p { color: var(--muted); line-height: 1.42; }
 .gauge { height: 190px; width: 58px; border-radius: 16px; background: rgba(255,255,255,.11); border: 1px solid var(--line); margin: 18px auto; position: relative; overflow: hidden; }
 .gauge .fill { position: absolute; left: 0; right: 0; bottom: 0; height: 0%; background: linear-gradient(180deg, var(--good), var(--accent)); }
 .gauge .red { position: absolute; left: 0; right: 0; top: 28%; height: 18%; background: rgba(255,91,110,.35); }
+.drive-screen { height: 100dvh; min-height: 0; }
+.drive-screen .scene { min-height: 0; }
 .road { width: 100%; height: 100%; display: block; }
 .list { display: grid; gap: 6px; font-weight: 800; }
 .tiny { font-size: 12px; color: var(--muted); }
