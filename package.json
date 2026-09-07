@@ -1,0 +1,15 @@
+{
+  "name": "unikovka",
+  "version": "2.0.0",
+  "private": true,
+  "description": "A self-contained Czech midnight shopping adventure",
+  "scripts": {
+    "test": "node --test tests/model.test.cjs",
+    "test:browser": "node tests/browser.cjs",
+    "test:edges": "node tests/edge-cases.cjs",
+    "check": "node --check js/engine.js && node --check js/model.js && node --check js/levels.js && node --check js/audio.js"
+  },
+  "devDependencies": {
+    "playwright": "1.61.1"
+  }
+}

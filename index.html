@@ -1,17 +1,26 @@
 <!doctype html>
 <html lang="cs">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#100d24">
-  <title>Únikovka z chaty pro nákup</title>
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-  <main id="app" class="app" aria-live="polite"></main>
-  <div id="toastHost" class="toast-host" aria-live="assertive"></div>
-  <script src="js/audio.js"></script>
-  <script src="js/levels.js"></script>
-  <script src="js/engine.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#102b30" />
+    <meta
+      name="description"
+      content="Jedna chata. Jeden zapomenutý nákup. Propliž se do Rožnova a vrať se před šestou. České noční dobrodružství pro telefon i počítač."
+    />
+    <title>Únikovka — Pro nákup a zpátky potichu</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="announcer" class="sr-only" role="status" aria-live="polite"></div>
+    <noscript>Pro hraní Únikovky zapni JavaScript v prohlížeči.</noscript>
+    <script src="js/levels.js"></script>
+    <script src="js/model.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/engine.js"></script>
+  </body>
 </html>
